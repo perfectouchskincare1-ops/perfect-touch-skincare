@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Perfect Touch Skincare</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Relaxing facials by Lori-Ann White, licensed esthetician, at Perfect Touch Skincare inside Southside Salon in South Plainfield, NJ. Text to book.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600&display=swap">
+<style>
+/* Layout: single column, calm sections; one booking action repeated in hero, services and contact */
+:root {
+  --bg: #FFFFFF;
+  --surface: #FBF6EE;       /* cream, from the flyer's service panel */
+  --ink: #2F2236;           /* deep plum text */
+  --muted: #6A5872;
+  --line: #E9DDEE;          /* soft lavender rule */
+  --accent: #6E2C82;        /* brand purple */
+  --accent-ink: #FFFFFF;
+  --tint: #F4ECF8;          /* lavender */
+  --pink: #D98FAA;          /* lotus pink */
+  --brandline: linear-gradient(90deg, #B58BCB, #6E2C82 50%, #E3A6BE);
+  --display: "Marcellus", "Iowan Old Style", Georgia, serif;
+  --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+/* Always white: the site keeps the same look in every browser theme */
+:root { color-scheme: light; }
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--body); font-size: 17px; line-height: 1.6;
+}
+.wrap {
+  max-width: 960px; margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.15; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+.eyebrow { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+
+/* header */
+header { border-bottom: 1px solid var(--line); position: relative; }
+header::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: var(--brandline); }
+.hero { background: linear-gradient(180deg, var(--tint), var(--bg)); }
+.brand { display: inline-flex; align-items: center; gap: 10px; }
+.brand svg { width: 30px; height: 30px; flex: none; }
+.intro { background: var(--tint); border-radius: 14px; padding: 20px 24px; font-size: 18px; max-width: 70ch; }
+.menu h3 { color: var(--accent); }
+header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 18px; flex-wrap: wrap; }
+.brand { font-family: var(--display); font-size: 22px; color: var(--accent); text-decoration: none; }
+nav { display: flex; gap: 22px; flex-wrap: wrap; }
+nav a { color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500; }
+nav a:hover { color: var(--ink); }
+
+/* buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 24px; border-radius: 999px;
+  background: var(--accent); color: var(--accent-ink);
+  font: 600 16px/1 var(--body); text-decoration: none; border: 0; cursor: pointer;
+}
+.btn:hover { filter: brightness(1.08); }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+
+/* hero */
+.hero .wrap { padding-block: 64px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+.hero .copy-col { display: grid; gap: 28px; min-width: 0; }
+.hero-img { width: 100%; height: auto; max-width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 50%; border-radius: 16px; display: block; }
+.photo-img { width: 100%; height: auto; max-width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center 25%; border-radius: 14px; display: block; }
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.gallery figure { margin: 0; display: grid; gap: 8px; min-width: 0; }
+.gallery img { width: 100%; height: auto; max-width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px; display: block; }
+.gallery figure:nth-child(1) img { object-position: center 55%; }
+.gallery figure:nth-child(2) img { object-position: center 0%; }
+.gallery figure:nth-child(3) img { object-position: center 30%; }
+.gallery figcaption { font-size: 14px; color: var(--muted); }
+.hero h1 { font-size: clamp(40px, 7vw, 68px); max-width: 14ch; }
+.hero .lede { font-size: 19px; color: var(--muted); max-width: 52ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.phone { font-variant-numeric: tabular-nums; font-weight: 600; letter-spacing: .02em; user-select: all; }
+
+/* sections */
+section { border-top: 1px solid var(--line); }
+section > .wrap { padding-block: 64px; display: grid; gap: 28px; }
+section h2 { font-size: clamp(30px, 4.5vw, 42px); }
+
+.about { display: grid; grid-template-columns: 1fr 1.4fr; gap: 40px; align-items: start; }
+.about > * { min-width: 0; }
+.photo {
+  aspect-ratio: 4 / 5; max-width: 100%; border-radius: 14px;
+  background: var(--tint); border: 1px dashed var(--line);
+  display: grid; place-items: center; text-align: center; padding: 20px;
+  color: var(--muted); font-size: 14px;
+}
+.about .text { display: grid; gap: 16px; max-width: 60ch; }
+.creds { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.chip { font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: var(--tint); color: var(--ink); }
+
+/* services */
+.menu { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.menu li {
+  display: grid; grid-template-columns: 1fr auto; gap: 4px 24px;
+  padding: 20px 0; border-bottom: 1px solid var(--line);
+}
+.menu h3 { font-size: 22px; }
+.menu .price { font-variant-numeric: tabular-nums; font-weight: 600; font-size: 18px; text-align: right; }
+.menu .desc { grid-column: 1 / -1; color: var(--muted); max-width: 60ch; }
+.menu .len { color: var(--muted); font-size: 14px; font-weight: 500; }
+.note { color: var(--muted); font-size: 15px; }
+
+/* how it works */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: s; }
+.steps li { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: grid; gap: 8px; counter-increment: s; }
+.steps li::before { content: counter(s); font-family: var(--display); font-size: 28px; color: var(--accent); }
+.steps h3 { font-size: 20px; }
+.steps p { color: var(--muted); font-size: 15px; }
+
+/* visit */
+.visit { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.card h3 { font-size: 22px; }
+address { font-style: normal; }
+.copy { font: 500 14px var(--body); background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 6px 14px; cursor: pointer; min-height: 36px; }
+
+footer { border-top: 1px solid var(--line); }
+footer .wrap { padding-block: 28px; color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+@media (max-width: 760px) {
+  .about, .visit { grid-template-columns: 1fr; }
+  .photo-img { aspect-ratio: 4 / 3; }
+  .steps { grid-template-columns: 1fr; }
+  .hero .wrap { padding-block: 40px; grid-template-columns: 1fr; gap: 32px; }
+  .gallery { grid-template-columns: 1fr 1fr; }
+  .gallery figure:last-child { grid-column: 1 / -1; }
+  .gallery figure:last-child img { aspect-ratio: 4 / 3; object-position: center 35%; }
+  section > .wrap { padding-block: 48px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6c4 5 5 11 0 22-5-11-4-17 0-22z" fill="#B58BCB"/><path d="M20 28C17 20 12 15 6 14c1 8 6 13 14 14z" fill="#D98FAA"/><path d="M20 28c3-8 8-13 14-14-1 8-6 13-14 14z" fill="#D98FAA"/><path d="M20 30c-6 0-12-3-16-8 6-1 12 2 16 8zM20 30c6 0 12-3 16-8-6-1-12 2-16 8z" fill="#8E55A8"/></svg>Perfect Touch Skincare</a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#book">Book</a>
+      <a href="#visit">Visit</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div class="copy-col">
+        <p class="eyebrow">Licensed esthetician · South Plainfield, NJ</p>
+        <h1>Affordable luxury, made possible.</h1>
+        <p class="lede">I'm Lori-Ann White. Every facial in my private treatment room includes my signature lymphatic drainage massage, designed to help you slow down, let go of the day and leave relaxed and renewed.</p>
+        <div class="actions">
+          <a class="btn" href="sms:+19086169657?&amp;body=Hi%20Lori-Ann!%20I'd%20like%20to%20book%20an%20appointment.">Text to book</a>
+          <span class="phone">(908) 616-9657</span>
+        </div>
+      </div>
+      <img class="hero-img" src="images/room-main.jpg" alt="Lori-Ann's private treatment room with a facial bed, steamer and warm yellow wall tapestry" width="1086" height="711">
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap about">
+      <img class="photo-img" src="images/lori-ann.jpg" alt="Lori-Ann White smiling in her treatment room" width="1279" height="1600">
+      <div class="text">
+        <p class="eyebrow">About me</p>
+        <h2>Hi, I'm Lori-Ann.</h2>
+        <p>I've been a licensed esthetician in New Jersey for 10 years. I started Perfect Touch Skincare to create a peaceful place where you can truly relax while I care for your skin.</p>
+        <p>From the soft lighting to the warm blankets, every detail of my room is meant to help you unwind. My favorite part of this work is watching clients walk out the door calmer, glowing and feeling like themselves again.</p>
+        <p>Your appointment is your time to rest. I'll take care of the rest.</p>
+        <div class="creds">
+          <span class="chip">NJ Licensed Esthetician</span>
+          <span class="chip">Perfect Touch Skincare LLC</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <p class="eyebrow">Services</p>
+      <h2>Services and pricing</h2>
+      <p class="intro">Every Perfect Touch facial includes my lymphatic drainage massage of the face, neck and décolleté. This gentle technique helps relieve tension and leaves your body, mind and soul relaxed and renewed.</p>
+      <ul class="menu">
+        <li>
+          <div><h3>Signature Facial</h3><span class="len">60 min</span></div>
+          <span class="price">$85</span>
+          <p class="desc">Lymphatic drainage massage of the face, neck and décolleté, plus exfoliation, extractions and masks best suited for your skin.</p>
+        </li>
+        <li>
+          <div><h3>Premium Microdermabrasion Facial</h3><span class="len">60 min</span></div>
+          <span class="price">$100</span>
+          <p class="desc">My Signature Facial plus deeper exfoliation with infused serums to rejuvenate the face, neck and décolleté.</p>
+        </li>
+        <li>
+          <div><h3>Deluxe Microdermabrasion Plus</h3><span class="len">90 min</span></div>
+          <span class="price">$170</span>
+          <p class="desc">My Signature Facial with microdermabrasion of the face, neck and décolleté, plus an arm and hand massage with a warm paraffin treatment.</p>
+        </li>
+        <li>
+          <div><h3>Dermaplaning</h3></div>
+          <span class="price">$50</span>
+          <p class="desc">A gentle, soothing exfoliation with a sterile blade that removes dead skin and fine facial hair, leaving skin soft and smooth.</p>
+        </li>
+      </ul>
+      <p class="note">Not sure what to book? Text me and tell me a little about your skin. I'll point you in the right direction.</p>
+    </div>
+  </section>
+
+  <section id="room">
+    <div class="wrap">
+      <p class="eyebrow">The room</p>
+      <h2>A space made for relaxing</h2>
+      <div class="gallery">
+        <figure>
+          <img src="images/room-corner.jpg" alt="Corner of the treatment room with a soft lamp, candles and flowers" width="1304" height="1600" loading="lazy">
+        </figure>
+        <figure>
+          <img src="images/room-shelf.jpg" alt="Framed Proverbs 3:5 sign above a hanging shelf with small plants" width="1172" height="1600" loading="lazy">
+        </figure>
+        <figure>
+          <img src="images/room-wide.jpg" alt="The treatment room from the doorway, with the facial bed, mirror and candlelit dresser" width="540" height="732" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="book">
+    <div class="wrap">
+      <p class="eyebrow">Booking</p>
+      <h2>How to book</h2>
+      <ol class="steps">
+        <li><h3>Send me a text</h3><p>Tell me which service you're interested in and a few days and times that work for you.</p></li>
+        <li><h3>I'll confirm your time</h3><p>I'll text you back with an open slot and send a reminder the day before.</p></li>
+        <li><h3>Come in and relax</h3><p>Find me in Suite D at Southside Salon. Settle in, unwind and leave refreshed. I accept cash or Venmo.</p></li>
+      </ol>
+      <div class="actions">
+        <a class="btn" href="sms:+19086169657?&amp;body=Hi%20Lori-Ann!%20I'd%20like%20to%20book%20an%20appointment.">Text to book</a>
+        <span class="phone">(908) 616-9657</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="wrap">
+      <p class="eyebrow">Visit</p>
+      <h2>Where to find me</h2>
+      <div class="visit">
+        <div class="card">
+          <h3>Location</h3>
+          <address>Perfect Touch Skincare<br>Inside Southside Salon<br>2201 S Clinton Ave, Suite D<br>South Plainfield, NJ 07080</address>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=2201+S+Clinton+Ave+Suite+D+South+Plainfield+NJ+07080" target="_blank" rel="noopener">Get directions</a>
+        </div>
+        <div class="card">
+          <h3>Hours and contact</h3>
+          <p>By appointment only. Evening and weekend times available. Text to check availability.</p>
+          <p><span class="phone" id="phone-text">(908) 616-9657</span></p>
+          <p><a href="mailto:zloriann@icloud.com">zloriann@icloud.com</a></p>
+          <div class="actions">
+            <a class="btn" href="sms:+19086169657?&amp;body=Hi%20Lori-Ann!%20I'd%20like%20to%20book%20an%20appointment.">Text to book</a>
+            <button class="copy" id="copy-phone" type="button">Copy number</button>
+          </div>
+          <p class="note">Payment: cash or Venmo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Perfect Touch Skincare LLC</span>
+    <span>South Plainfield, New Jersey</span>
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+document.getElementById('copy-phone').addEventListener('click', function () {
+  var btn = this, num = '9086169657';
+  function done(){ btn.textContent = 'Copied'; setTimeout(function(){ btn.textContent = 'Copy number'; }, 1800); }
+  try {
+    navigator.clipboard.writeText(num).then(done, function(){
+      var r = document.createRange(); r.selectNodeContents(document.getElementById('phone-text'));
+      var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    });
+  } catch (e) {}
+});
+</script>
+</body>
+</html>
